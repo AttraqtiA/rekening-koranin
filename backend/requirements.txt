@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+pydantic-settings==2.7.1
+SQLAlchemy==2.0.36
+psycopg[binary]==3.2.3
+celery[redis]==5.4.0
+redis==5.2.1
+ultralytics==8.3.226
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+paddleocr==2.9.1
+paddlepaddle==2.6.2
+opencv-python-headless==4.10.0.84
+pdf2image==1.17.0
+Pillow==11.0.0
+pandas==2.2.3
+openpyxl==3.1.5
+pytesseract==0.3.13

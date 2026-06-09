@@ -1,0 +1,94 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rekening_koranin
+      POSTGRES_USER: rekening
+      POSTGRES_PASSWORD: rekening_dev_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rekening -d rekening_koranin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://rekening:rekening_dev_password@postgres:5432/rekening_koranin
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_ROOT: /app/storage
+      STAGE1_MODEL_PATH: /app/models/stage1_table_detector.pt
+      STAGE2_MODEL_PATH: /app/models/stage2_structure_detector.pt
+      OCR_BACKEND: tesseract
+      YOLO_CONFIG_DIR: /tmp
+    volumes:
+      - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro
+      - ./trained_model/models/structure_detector/weights/best.pt:/app/models/stage2_structure_detector.pt:ro
+      - ./storage:/app/storage
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q documents,celery
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql+psycopg://rekening:rekening_dev_password@postgres:5432/rekening_koranin
+      REDIS_URL: redis://redis:6379/0
+      STORAGE_ROOT: /app/storage
+      STAGE1_MODEL_PATH: /app/models/stage1_table_detector.pt
+      STAGE2_MODEL_PATH: /app/models/stage2_structure_detector.pt
+      OCR_BACKEND: tesseract
+      YOLO_CONFIG_DIR: /tmp
+    volumes:
+      - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro
+      - ./trained_model/models/structure_detector/weights/best.pt:/app/models/stage2_structure_detector.pt:ro
+      - ./storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+      INTERNAL_API_BASE_URL: http://api:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
