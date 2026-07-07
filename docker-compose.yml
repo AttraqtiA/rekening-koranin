@@ -26,7 +26,7 @@ services:
       retries: 5
 
   api:
-    platform: linux/amd64
+    # platform: linux/amd64
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -38,7 +38,7 @@ services:
       STORAGE_ROOT: /app/storage
       STAGE1_MODEL_PATH: /app/models/stage1_table_detector.pt
       STAGE2_MODEL_PATH: /app/models/stage2_structure_detector.pt
-      OCR_BACKEND: tesseract
+      OCR_BACKEND: paddle
       YOLO_CONFIG_DIR: /tmp
     volumes:
       - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro
@@ -53,7 +53,7 @@ services:
         condition: service_healthy
 
   worker:
-    platform: linux/amd64
+    # platform: linux/amd64
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -66,7 +66,7 @@ services:
       STORAGE_ROOT: /app/storage
       STAGE1_MODEL_PATH: /app/models/stage1_table_detector.pt
       STAGE2_MODEL_PATH: /app/models/stage2_structure_detector.pt
-      OCR_BACKEND: tesseract
+      OCR_BACKEND: paddle
       YOLO_CONFIG_DIR: /tmp
     volumes:
       - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro

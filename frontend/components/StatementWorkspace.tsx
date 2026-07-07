@@ -1,7 +1,7 @@
 "use client";
 
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
-import { CheckCircle2, Download, FileSpreadsheet, Loader2, UploadCloud, XCircle } from "lucide-react";
+import { CheckCircle2, Download, FileSpreadsheet, Loader2, UploadCloud, XCircle, FileText, FolderOpen, Play } from "lucide-react";
 
 import { downloadUrl, getJob, Job, uploadStatement } from "@/lib/api";
 
@@ -13,13 +13,14 @@ const statusLabels: Record<Job["status"], string> = {
 };
 
 export function StatementWorkspace() {
-  const inputRef = useRef<HTMLInputElement | null>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const folderInputRef = useRef<HTMLInputElement | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [job, setJob] = useState<Job | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const canSubmit = selectedFile !== null && !busy;
+  const canSubmit = selectedFiles.length > 0 && !busy;
   const activeJob = job && (job.status === "queued" || job.status === "processing");
 
   useEffect(() => {
@@ -53,7 +54,7 @@ export function StatementWorkspace() {
   }, [job]);
 
   async function submit() {
-    if (!selectedFile) {
+    if (selectedFiles.length === 0) {
       return;
     }
 
@@ -62,7 +63,7 @@ export function StatementWorkspace() {
     setJob(null);
 
     try {
-      const created = await uploadStatement(selectedFile);
+      const created = await uploadStatement(selectedFiles);
       const nextJob = await getJob(created.id);
       setJob(nextJob);
     } catch (err) {
@@ -73,7 +74,11 @@ export function StatementWorkspace() {
   }
 
   function onFileChange(event: ChangeEvent<HTMLInputElement>) {
-    setSelectedFile(event.target.files?.[0] ?? null);
+    if (event.target.files) {
+      setSelectedFiles(Array.from(event.target.files));
+    } else {
+      setSelectedFiles([]);
+    }
     setError(null);
   }
 
@@ -90,20 +95,44 @@ export function StatementWorkspace() {
       <section className="work-grid">
         <div className="upload-zone">
           <input
-            ref={inputRef}
+            ref={fileInputRef}
             type="file"
+            multiple
             accept="application/pdf,image/jpeg,image/png"
             onChange={onFileChange}
             className="sr-only"
           />
-          <button className="drop-target" type="button" onClick={() => inputRef.current?.click()}>
-            <UploadCloud aria-hidden="true" />
-            <span>{selectedFile ? selectedFile.name : "Choose statement"}</span>
-          </button>
+          <input
+            ref={folderInputRef}
+            type="file"
+            multiple
+            // @ts-expect-error React doesn't officially support webkitdirectory yet but browsers do
+            webkitdirectory=""
+            accept="application/pdf,image/jpeg,image/png"
+            onChange={onFileChange}
+            className="sr-only"
+          />
+          <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", padding: "32px", alignItems: "center", justifyContent: "center", gap: "24px" }}>
+            <div style={{ display: "flex", gap: "20px", width: "100%" }}>
+              <button className="drop-target" type="button" onClick={() => fileInputRef.current?.click()} style={{ flex: 1 }}>
+                <FileText aria-hidden="true" />
+                <span>Select Files</span>
+              </button>
+              <button className="drop-target" type="button" onClick={() => folderInputRef.current?.click()} style={{ flex: 1 }}>
+                <FolderOpen aria-hidden="true" />
+                <span>Select Folder</span>
+              </button>
+            </div>
+            {selectedFiles.length > 0 && (
+              <div style={{ fontSize: "16px", fontWeight: "600", color: "var(--accent)" }}>
+                {selectedFiles.length} file(s) ready for processing
+              </div>
+            )}
+          </div>
           <div className="upload-actions">
             <button className="primary" type="button" disabled={!canSubmit} onClick={submit}>
-              {busy ? <Loader2 aria-hidden="true" className="spin" /> : <UploadCloud aria-hidden="true" />}
-              <span>Process</span>
+              {busy ? <Loader2 aria-hidden="true" className="spin" /> : <Play aria-hidden="true" />}
+              <span>Start Extraction</span>
             </button>
           </div>
         </div>

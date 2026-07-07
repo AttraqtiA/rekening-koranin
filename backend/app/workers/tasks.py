@@ -12,7 +12,7 @@ from app.workers.celery_app import celery_app
 
 
 @celery_app.task(name="app.workers.tasks.process_document")
-def process_document(job_id: str, source_path: str) -> None:
+def process_document(job_id: str) -> None:
     with SessionLocal() as db:
         job = db.get(ProcessingJob, job_id)
         if job is None:
@@ -23,7 +23,7 @@ def process_document(job_id: str, source_path: str) -> None:
         db.commit()
 
         try:
-            result = extractor.extract(job_id, Path(source_path))
+            result = extractor.extract(job_id)
             job.status = JobStatus.completed
             job.page_count = result["page_count"]
             job.row_count = result["row_count"]

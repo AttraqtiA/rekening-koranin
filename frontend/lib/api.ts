@@ -22,9 +22,11 @@ export function downloadUrl(jobId: string, format: "csv" | "xlsx") {
   return `${apiBaseUrl}/api/jobs/${jobId}/download?format=${format}`;
 }
 
-export async function uploadStatement(file: File): Promise<CreatedJob> {
+export async function uploadStatement(files: File[]): Promise<CreatedJob> {
   const body = new FormData();
-  body.append("file", file);
+  files.forEach((file) => {
+    body.append("files", file);
+  });
 
   const response = await fetch(`${apiBaseUrl}/api/jobs`, {
     method: "POST",
