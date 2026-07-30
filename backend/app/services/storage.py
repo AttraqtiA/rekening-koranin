@@ -33,7 +33,7 @@ async def store_upload(job_id: str, uploads: list[UploadFile]) -> list[Path]:
     settings = get_settings()
     paths = []
 
-    for upload in uploads:
+    for idx, upload in enumerate(uploads):
         extension = ALLOWED_CONTENT_TYPES.get(upload.content_type or "")
         if extension is None:
             raise HTTPException(
@@ -44,6 +44,7 @@ async def store_upload(job_id: str, uploads: list[UploadFile]) -> list[Path]:
         safe_filename = Path(upload.filename).name if upload.filename else f"statement{extension}"
         if not safe_filename.endswith(extension):
             safe_filename += extension
+        safe_filename = f"{idx:04d}_{safe_filename}"
 
         path = original_path(job_id, safe_filename)
         path.parent.mkdir(parents=True, exist_ok=True)

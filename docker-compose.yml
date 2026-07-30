@@ -44,6 +44,8 @@ services:
       - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro
       - ./trained_model/models/structure_detector/weights/best.pt:/app/models/stage2_structure_detector.pt:ro
       - ./storage:/app/storage
+      - ./backend/app:/app/app
+      - ./storage/.paddleocr:/root/.paddleocr
     ports:
       - "8000:8000"
     depends_on:
@@ -72,6 +74,9 @@ services:
       - ./trained_model/models/table_detector_stage1/weights/best.pt:/app/models/stage1_table_detector.pt:ro
       - ./trained_model/models/structure_detector/weights/best.pt:/app/models/stage2_structure_detector.pt:ro
       - ./storage:/app/storage
+      - ./backend/app:/app/app
+      - ./storage/.paddleocr:/root/.paddleocr
+      - ./backend/TestFolders:/app/TestFolders
     depends_on:
       postgres:
         condition: service_healthy

@@ -112,6 +112,18 @@ export function StatementWorkspace() {
             onChange={onFileChange}
             className="sr-only"
           />
+          <div className="showcase" style={{ margin: "32px", marginBottom: "0", marginTop: "0", borderBottom: "none", borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}>
+            <div className="author-tag" style={{ display: "flex", alignItems: "center", gap: "12px", justifyContent: "center" }}>
+              <img src="/uc_logo.png" alt="Universitas Ciputra Logo" style={{ height: "32px", width: "auto" }} />
+              <span>Developed by: Lie, Samuel Miracle Kristanto - 0706012210011</span>
+            </div>
+            <div className="showcase-content">
+              <h2>State-of-the-Art Pipeline</h2>
+              <p>
+                This platform is powered by a custom YOLOv12 model for high-precision table detection and structure recognition, integrated with PaddleOCR for robust text extraction. Upload your bank statements below to instantly generate accurate, spreadsheet-ready financial data.
+              </p>
+            </div>
+          </div>
           <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", padding: "32px", alignItems: "center", justifyContent: "center", gap: "24px" }}>
             <div style={{ display: "flex", gap: "20px", width: "100%" }}>
               <button className="drop-target" type="button" onClick={() => fileInputRef.current?.click()} style={{ flex: 1 }}>
@@ -122,6 +134,12 @@ export function StatementWorkspace() {
                 <FolderOpen aria-hidden="true" />
                 <span>Select Folder</span>
               </button>
+            </div>
+            <div style={{ display: "flex", justifyContent: "center", width: "100%" }}>
+              <a className="download" href="/Test_RekeningKoranin.pdf" download style={{ padding: "12px 24px", fontSize: "14px" }}>
+                <Download aria-hidden="true" />
+                <span>Download Sample Statement</span>
+              </a>
             </div>
             {selectedFiles.length > 0 && (
               <div style={{ fontSize: "16px", fontWeight: "600", color: "var(--accent)" }}>

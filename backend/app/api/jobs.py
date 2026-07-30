@@ -1,7 +1,7 @@
 from pathlib import Path
 from uuid import uuid4
 
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile, status, Form
 from fastapi.responses import FileResponse
 from sqlalchemy.orm import Session
 
@@ -15,7 +15,10 @@ router = APIRouter(prefix="/api/jobs", tags=["jobs"])
 
 
 @router.post("", response_model=JobCreated, status_code=status.HTTP_202_ACCEPTED)
-async def create_job(files: list[UploadFile], db: Session = Depends(get_db)) -> JobCreated:
+async def create_job(
+    files: list[UploadFile], 
+    db: Session = Depends(get_db)
+) -> JobCreated:
     job = ProcessingJob(
         id=str(uuid4()),
         original_filename=f"{len(files)} files" if len(files) > 1 else (files[0].filename or "statement"),

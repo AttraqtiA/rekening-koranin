@@ -55,51 +55,69 @@ class StatementExtractor:
         return self._ocr
 
     def extract(self, job_id: str) -> dict[str, Any]:
-        pages_with_year = self._document_pages(job_id)
+        pages_metadata = self._document_pages(job_id)
         rows: list[dict[str, str]] = []
 
-        for page_index, (page_path, year) in enumerate(pages_with_year, start=1):
+        for page_index, (page_path, metadata) in enumerate(pages_metadata, start=1):
             page_image = Image.open(page_path).convert("RGB")
             table_boxes = self._predict(page_image, self.table_model, conf=0.35, max_det=3)
 
             for table_index, table_box in enumerate(table_boxes, start=1):
                 table_image = page_image.crop(table_box.xyxy)
-                extracted_rows = self._extract_table_rows(table_image, [])
+                
+                # Use Stage 2 YOLOv12 Structure Detector to find rows (cls=1) and columns (cls=0)
+                structure_boxes = self._predict(table_image, self.structure_model, conf=0.25, max_det=100)
+                
+                extracted_rows = self._extract_table_rows(table_image, structure_boxes, metadata["Bank"])
                 for r_data in extracted_rows:
-                    r_data["Year"] = year
+                    r_data["Year"] = metadata["Year"]
+                    r_data["Bank"] = metadata["Bank"]
                 rows.extend(extracted_rows)
 
         csv_file = export_path(job_id, "csv")
         xlsx_file = export_path(job_id, "xlsx")
         row_count, csv_file, xlsx_file = write_exports(rows, csv_file, xlsx_file)
         return {
-            "page_count": len(pages_with_year),
+            "page_count": len(pages_metadata),
             "row_count": row_count,
             "csv_path": str(csv_file),
             "xlsx_path": str(xlsx_file),
         }
 
-    def _detect_year(self, image: Image.Image) -> str:
+    def _detect_metadata(self, image: Image.Image) -> dict[str, str]:
         if self.settings.ocr_backend == "tesseract":
-            return "Unknown"
+            return {"Year": "Unknown", "Bank": "Unknown"}
         import numpy as np
         import re
+        from collections import Counter
         
         w, h = image.size
         top_crop = image.crop((0, 0, w, int(h * 0.25)))
         result = self.ocr.ocr(np.array(top_crop), cls=False)
         
         year_pattern = re.compile(r"\b(201\d|202\d|203\d)\b")
+        bank_pattern = re.compile(r"\b(BCA|MANDIRI|BRI|BNI|BSI|CIMB|PERMATA|DANAMON)\b", re.IGNORECASE)
+        
+        metadata = {"Year": "Unknown", "Bank": "Unknown"}
+        bank_counts = Counter()
+        
         for line_group in result or []:
             for line in line_group or []:
                 text = str(line[1][0]).strip()
-                match = year_pattern.search(text)
-                if match:
-                    return match.group(1)
-                    
-        return "Unknown"
+                if metadata["Year"] == "Unknown":
+                    ymatch = year_pattern.search(text)
+                    if ymatch:
+                        metadata["Year"] = ymatch.group(1)
+                
+                for bmatch in bank_pattern.finditer(text):
+                    bank_counts[bmatch.group(1).upper()] += 1
+                        
+        if bank_counts:
+            metadata["Bank"] = bank_counts.most_common(1)[0][0]
+            
+        return metadata
 
-    def _document_pages(self, job_id: str) -> list[tuple[Path, str]]:
+    def _document_pages(self, job_id: str) -> list[tuple[Path, dict[str, str]]]:
         pages_dir = job_root(job_id) / "pages"
         pages_dir.mkdir(parents=True, exist_ok=True)
         
@@ -109,28 +127,44 @@ class StatementExtractor:
             
         source_paths = sorted([p for p in original_dir.iterdir() if p.is_file()])
 
-        page_paths: list[tuple[Path, str]] = []
+        page_paths: list[tuple[Path, dict[str, str]]] = []
         global_page_index = 1
+        last_metadata = {"Year": "Unknown", "Bank": "Unknown"}
 
         for source_path in source_paths:
-            year = "Unknown"
+            metadata = {"Year": "Unknown", "Bank": "Unknown"}
             if source_path.suffix.lower() == ".pdf":
                 from pdf2image import convert_from_path
 
                 images = convert_from_path(source_path, dpi=250, fmt="png")
                 for i, image in enumerate(images):
                     if i == 0:
-                        year = self._detect_year(image)
+                        metadata = self._detect_metadata(image)
+                        if metadata["Year"] != "Unknown": last_metadata["Year"] = metadata["Year"]
+                        if metadata["Bank"] != "Unknown": last_metadata["Bank"] = metadata["Bank"]
+                    
+                    # Ensure subsequent pages in PDF inherit metadata if unknown
+                    current_meta = metadata.copy()
+                    if current_meta["Year"] == "Unknown": current_meta["Year"] = last_metadata["Year"]
+                    if current_meta["Bank"] == "Unknown": current_meta["Bank"] = last_metadata["Bank"]
+                    
                     path = pages_dir / f"page-{global_page_index:04d}.png"
                     image.save(path)
-                    page_paths.append((path, year))
+                    page_paths.append((path, current_meta))
                     global_page_index += 1
             else:
                 image = Image.open(source_path).convert("RGB")
-                year = self._detect_year(image)
+                metadata = self._detect_metadata(image)
+                if metadata["Year"] != "Unknown": last_metadata["Year"] = metadata["Year"]
+                if metadata["Bank"] != "Unknown": last_metadata["Bank"] = metadata["Bank"]
+                
+                current_meta = metadata.copy()
+                if current_meta["Year"] == "Unknown": current_meta["Year"] = last_metadata["Year"]
+                if current_meta["Bank"] == "Unknown": current_meta["Bank"] = last_metadata["Bank"]
+
                 path = pages_dir / f"page-{global_page_index:04d}.png"
                 image.save(path)
-                page_paths.append((path, year))
+                page_paths.append((path, current_meta))
                 global_page_index += 1
 
         return page_paths
@@ -152,14 +186,84 @@ class StatementExtractor:
         self,
         table_image: Image.Image,
         boxes: list[DetectionBox],
+        bank: str = "Unknown",
     ) -> list[dict[str, str]]:
-        # Run PaddleOCR on the entire table image
         if self.settings.ocr_backend == "tesseract":
             return []
             
         import numpy as np
-        import re
         
+        # 1. Parse Structure Detector Boxes
+        # User confirmed: 0 = column, 1 = row
+        col_boxes = [b for b in boxes if b.cls == 0]
+        row_boxes = [b for b in boxes if b.cls == 1]
+        
+        if not row_boxes:
+            # Fallback if structure model failed to find ANY rows
+            return []
+        # Sort columns by confidence descending for proper NMS
+        col_boxes.sort(key=lambda b: b.conf, reverse=True)
+        
+        # Deduplicate column boxes using 1D NMS on the X-axis
+        filtered_col_boxes = []
+        for box in col_boxes:
+            x1, _, x2, _ = box.xyxy
+            box_width = x2 - x1
+            keep = True
+            for f_box in filtered_col_boxes:
+                fx1, _, fx2, _ = f_box.xyxy
+                f_box_width = fx2 - fx1
+                
+                intersection = max(0, min(x2, fx2) - max(x1, fx1))
+                union = box_width + f_box_width - intersection
+                
+                iou = intersection / union if union > 0 else 0
+                contain_current = intersection / box_width if box_width > 0 else 0
+                contain_kept = intersection / f_box_width if f_box_width > 0 else 0
+                
+                # Discard if highly overlapping or one is mostly contained inside the other
+                if iou > 0.3 or contain_current > 0.6 or contain_kept > 0.6:
+                    keep = False
+                    break
+                    
+            if keep:
+                filtered_col_boxes.append(box)
+                
+        col_boxes = filtered_col_boxes
+        col_boxes.sort(key=lambda b: b.xyxy[0])
+
+        # Sort rows by confidence descending for proper NMS
+        row_boxes.sort(key=lambda b: b.conf, reverse=True)
+        
+        # Deduplicate row boxes using 1D NMS on the Y-axis
+        filtered_row_boxes = []
+        for box in row_boxes:
+            _, y1, _, y2 = box.xyxy
+            box_height = y2 - y1
+            keep = True
+            for f_box in filtered_row_boxes:
+                _, fy1, _, fy2 = f_box.xyxy
+                f_box_height = fy2 - fy1
+                
+                intersection = max(0, min(y2, fy2) - max(y1, fy1))
+                union = box_height + f_box_height - intersection
+                
+                iou = intersection / union if union > 0 else 0
+                contain_current = intersection / box_height if box_height > 0 else 0
+                contain_kept = intersection / f_box_height if f_box_height > 0 else 0
+                
+                # Discard if highly overlapping or one is mostly contained inside the other
+                if iou > 0.3 or contain_current > 0.6 or contain_kept > 0.6:
+                    keep = False
+                    break
+                    
+            if keep:
+                filtered_row_boxes.append(box)
+                
+        filtered_row_boxes.sort(key=lambda b: b.xyxy[1])
+        row_boxes = filtered_row_boxes
+        
+        # Run PaddleOCR on the entire table image
         result = self.ocr.ocr(np.array(table_image), cls=True)
         
         ocr_boxes = []
@@ -180,92 +284,111 @@ class StatementExtractor:
 
         if not ocr_boxes:
             return []
-
-        # Sort all boxes top-to-bottom
-        ocr_boxes.sort(key=lambda b: b["y1"])
-
-        # 1. Define Standard Column Proportions (X-axis)
-        width = table_image.size[0]
-        col_bounds = [
-            ("Tanggal", 0, width * 0.16),
-            ("Keterangan", width * 0.16, width * 0.48),
-            ("CBG", width * 0.48, width * 0.58),
-            ("Mutasi", width * 0.58, width * 0.77),
-            ("Saldo", width * 0.77, width)
-        ]
-
-        # 2. Identify Row Anchors (Tanggal)
-        # Find all boxes that fall in the Tanggal column and look like a date or marker
-        date_pattern = re.compile(r"^\d{2}/\d{2}")
-        date_boxes = []
-        for obox in ocr_boxes:
-            # Check if it falls primarily in the Tanggal column
-            if col_bounds[0][1] <= obox["xc"] <= col_bounds[0][2]:
-                # In BCA statements, the first item is sometimes "SALDO AWAL" directly in the date column,
-                # or an actual date like "31/01"
-                if date_pattern.search(obox["text"]) or "SALDO AWAL" in obox["text"].upper():
-                    date_boxes.append(obox)
-                    
-        if not date_boxes:
-            return []
-
-        # The first date marks the start of the data rows (below the headers)
-        first_date_y1 = date_boxes[0]["y1"]
-
-        # 3. Group OCR Boxes into Rows
-        rows = []
-        current_row = []
-        current_date_idx = 0
-        
-        for obox in ocr_boxes:
-            # Skip any boxes above the first date (these are headers)
-            if obox["y2"] < first_date_y1 - 5:
-                continue
-                
-            # If there is a next date anchor, check if we've passed it
-            if current_date_idx + 1 < len(date_boxes):
-                next_date_y1 = date_boxes[current_date_idx + 1]["y1"]
-                # Use center-Y to handle slight misalignments
-                if obox["yc"] >= next_date_y1:
-                    if current_row:
-                        rows.append(current_row)
-                    current_row = []
-                    current_date_idx += 1
-                    
-            current_row.append(obox)
             
-        if current_row:
-            rows.append(current_row)
-
-        # 4. Map text to columns
-        target_columns = [c[0] for c in col_bounds]
+        if not col_boxes:
+            # Fallback: YOLO structure failed to find columns. Build from OCR if BCA.
+            bank_upper = bank.upper() if bank else ""
+            if bank_upper == "BCA":
+                keywords = ["TANGGAL", "KETERANGAN", "CBG", "MUTASI", "SALDO"]
+                found_x = []
+                for kw in keywords:
+                    for obox in ocr_boxes:
+                        if kw in obox["text"].upper():
+                            found_x.append(obox["x1"])
+                            break
+                if len(found_x) >= 3:
+                    found_x.sort()
+                    for i in range(len(found_x)):
+                        cx1 = max(0, found_x[i] - 10)
+                        cx2 = found_x[i+1] - 10 if i + 1 < len(found_x) else table_image.size[0]
+                        col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(cx1, 0, cx2, table_image.size[1])))
+            
+            # If still empty, use one giant column
+            if not col_boxes:
+                col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(0, 0, table_image.size[0], table_image.size[1])))
+                
+        # 2. Assign Standard Table Headers based on Bank Type
+        col_count = len(col_boxes)
+        unique_headers = []
+        
+        bank_upper = bank.upper() if bank else ""
+        if bank_upper == "MANDIRI" and col_count >= 5:
+            # Only use the first 5 or 6 columns for Mandiri
+            unique_headers = ["No", "Tanggal", "Keterangan", "Nominal", "Saldo"]
+            if col_count >= 6: unique_headers.append("Extra")
+            col_boxes = col_boxes[:len(unique_headers)]
+        elif bank_upper == "BCA" and col_count >= 5:
+            # Only use the first 5 or 6 columns for BCA
+            unique_headers = ["Tanggal", "Keterangan", "Cabang", "Mutasi", "Saldo"]
+            if col_count >= 6: unique_headers.append("Extra")
+            col_boxes = col_boxes[:len(unique_headers)]
+        elif bank_upper == "BRI" and col_count >= 4:
+            unique_headers = ["Tanggal", "Keterangan", "Mutasi", "Saldo"]
+            col_boxes = col_boxes[:len(unique_headers)]
+        else:
+            # Fallback to standard Column 1, Column 2... for consistency across all pages
+            unique_headers = [f"Column {i + 1}" for i in range(len(col_boxes))]
+            
+        # 3. Extract Data Rows (skip the header row conditionally)
         extracted: list[dict[str, str]] = []
         
-        for r_idx, r in enumerate(rows):
-            row_data = {col: [] for col in target_columns}
+        data_rows = row_boxes
+        
+        # Skip all consecutive header rows at the top (sometimes YOLO splits the header into multiple rows)
+        while data_rows:
+            row_y1, row_y2 = data_rows[0].xyxy[1], data_rows[0].xyxy[3]
+            row_text = ""
+            for obox in ocr_boxes:
+                if row_y1 - 10 <= obox["yc"] <= row_y2 + 10:
+                    row_text += obox["text"].upper() + " "
+                    
+            header_keywords = ["TANGGAL", "DATE", "KETERANGAN", "REMARKS", "MUTASI", "CBG"]
+            # To be a header row, it must have at least one strong header keyword
+            # Just 'SALDO' is not enough because 'SALDO AWAL' is a valid row
+            is_header = False
+            for kw in header_keywords:
+                if kw in row_text:
+                    is_header = True
+                    break
+                    
+            if is_header:
+                print(f"SKIPPING HEADER ROW: {row_text}")
+                data_rows = data_rows[1:]
+            else:
+                break
+        
+        for row in data_rows:
+            _, row_y1, _, row_y2 = row.xyxy
             
-            for obox in r:
-                # Find the column that contains the center X of the text
-                assigned = False
-                for col_name, start_x, end_x in col_bounds:
-                    if start_x <= obox["xc"] <= end_x:
-                        row_data[col_name].append((obox["x1"], obox["text"]))
-                        assigned = True
-                        break
-                
-                # Fallback if somehow out of bounds
-                if not assigned:
-                    closest = min(col_bounds, key=lambda c: min(abs(obox["xc"] - c[1]), abs(obox["xc"] - c[2])))
-                    row_data[closest[0]].append((obox["x1"], obox["text"]))
+            row_data = {col_name: [] for col_name in unique_headers}
+            
+            for obox in ocr_boxes:
+                # Check if OCR box center-Y falls within this row's bounds
+                # Add a small tolerance in case the text spills slightly out of the box
+                if row_y1 - 5 <= obox["yc"] <= row_y2 + 5:
+                    
+                    # Assign to column
+                    assigned = False
+                    for col_idx, col in enumerate(col_boxes):
+                        col_x1, _, col_x2, _ = col.xyxy
+                        if col_x1 <= obox["xc"] <= col_x2:
+                            row_data[unique_headers[col_idx]].append((obox["x1"], obox["text"]))
+                            assigned = True
+                            break
+                            
+                    # Fallback for text that overflows column bounds
+                    if not assigned:
+                        closest_col_idx = min(range(len(col_boxes)), key=lambda i: min(abs(obox["xc"] - col_boxes[i].xyxy[0]), abs(obox["xc"] - col_boxes[i].xyxy[2])))
+                        row_data[unique_headers[closest_col_idx]].append((obox["x1"], obox["text"]))
             
             final_row = {}
-            for col in target_columns:
-                # Sort text snippets left-to-right within the cell
-                final_row[col] = " ".join([t[1] for t in sorted(row_data[col], key=lambda x: x[0])])
+            for col_name in unique_headers:
+                # Sort horizontally within the cell, then join
+                final_row[col_name] = " ".join([t[1] for t in sorted(row_data[col_name], key=lambda x: x[0])])
                 
             if any(final_row.values()):
                 extracted.append(final_row)
-
+                
         return extracted
 
     @staticmethod
