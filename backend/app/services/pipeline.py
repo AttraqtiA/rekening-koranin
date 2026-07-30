@@ -193,31 +193,10 @@ class StatementExtractor:
             
         import numpy as np
         
-        # ── 1. Column Detection (from YOLO structure model or OCR fallback) ──
-        # User confirmed: 0 = column, 1 = row
-        col_boxes = [b for b in boxes if b.cls == 0]
-        
-        # NMS on columns (keep YOLO columns if available)
-        col_boxes.sort(key=lambda b: b.conf, reverse=True)
-        filtered_col_boxes: list[DetectionBox] = []
-        for box in col_boxes:
-            x1, _, x2, _ = box.xyxy
-            bw = x2 - x1
-            keep = True
-            for fb in filtered_col_boxes:
-                fx1, _, fx2, _ = fb.xyxy
-                fw = fx2 - fx1
-                inter = max(0, min(x2, fx2) - max(x1, fx1))
-                union = bw + fw - inter
-                iou = inter / union if union > 0 else 0
-                c_cur = inter / bw if bw > 0 else 0
-                c_kept = inter / fw if fw > 0 else 0
-                if iou > 0.3 or c_cur > 0.6 or c_kept > 0.6:
-                    keep = False
-                    break
-            if keep:
-                filtered_col_boxes.append(box)
-        col_boxes = sorted(filtered_col_boxes, key=lambda b: b.xyxy[0])
+        # ── 1. Column Detection (Strictly OCR Fallback) ──
+        # Bypass YOLO structure model completely to maximize output accuracy,
+        # relying purely on robust OCR keyword and Y-coordinate clustering.
+        col_boxes = []
         
         # ── 2. Run PaddleOCR on the entire table image ──
         result = self.ocr.ocr(np.array(table_image), cls=True)
@@ -241,9 +220,7 @@ class StatementExtractor:
         if not ocr_items:
             return []
         
-        # ── 3. Column fallback from OCR header keywords ──
-        bank_upper = bank.upper() if bank else ""
-        
+        headers = []
         if not col_boxes:
             if bank_upper == "BCA":
                 kw_list = ["TANGGAL", "KETERANGAN", "CBG", "MUTASI", "SALDO"]
@@ -263,17 +240,28 @@ class StatementExtractor:
                 found.sort(key=lambda f: f[0])
                 tw = table_image.size[0]
                 th = table_image.size[1]
+                
+                kw_to_header = {
+                    "TANGGAL": "Tanggal",
+                    "KETERANGAN": "Keterangan",
+                    "CBG": "Cabang",
+                    "MUTASI": "Mutasi",
+                    "SALDO": "Saldo",
+                    "NO": "No",
+                    "NOMINAL": "Nominal"
+                }
+                
                 for i in range(len(found)):
                     kw = found[i][2]
+                    headers.append(kw_to_header.get(kw, kw.capitalize()))
+                    
                     if i == 0:
                         cx1 = max(0, int(found[i][0]) - 10)
                     else:
-                        # Start right after previous column ends to avoid gaps
                         cx1 = int(col_boxes[-1].xyxy[2])
                     
                     if i + 1 < len(found):
                         next_x1 = int(found[i + 1][0])
-                        # Keep TANGGAL and NO columns narrow because data is left-aligned and headers can be centered far away
                         if kw in ["TANGGAL", "NO"]:
                             cx2 = min(int(found[i][1]) + 25, next_x1 - 30)
                         else:
@@ -286,24 +274,9 @@ class StatementExtractor:
         if not col_boxes:
             tw, th = table_image.size
             col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(0, 0, tw, th)))
-        
-        # ── 4. Assign column headers based on bank type ──
-        col_count = len(col_boxes)
-        
-        if bank_upper == "MANDIRI" and col_count >= 5:
-            headers = ["No", "Tanggal", "Keterangan", "Nominal", "Saldo"]
-            if col_count >= 6:
-                headers.append("Extra")
-            col_boxes = col_boxes[:len(headers)]
-        elif bank_upper == "BCA" and col_count >= 5:
-            headers = ["Tanggal", "Keterangan", "Cabang", "Mutasi", "Saldo"]
-            if col_count >= 6:
-                headers.append("Extra")
-            col_boxes = col_boxes[:len(headers)]
-        elif bank_upper == "BRI" and col_count >= 4:
-            headers = ["Tanggal", "Keterangan", "Mutasi", "Saldo"]
-            col_boxes = col_boxes[:len(headers)]
-        else:
+            headers = ["Column 1"]
+            
+        if not headers:
             headers = [f"Column {i + 1}" for i in range(len(col_boxes))]
         
         # ── 5. Option C: Discover rows via OCR Y-coordinate clustering ──
@@ -373,10 +346,23 @@ class StatementExtractor:
                         row_data[headers[best_ci]].append((o["x1"], o["text"]))
             
             final_row = {}
+            
+            # Enforce standard column ordering in the final dict so Pandas exports consistently
+            standard_headers = []
+            if bank_upper == "MANDIRI":
+                standard_headers = ["No", "Tanggal", "Keterangan", "Nominal", "Saldo"]
+            elif bank_upper == "BCA":
+                standard_headers = ["Tanggal", "Keterangan", "Cabang", "Mutasi", "Saldo"]
+                
+            for sh in standard_headers:
+                if sh in headers:
+                    final_row[sh] = " ".join(t[1] for t in sorted(row_data[sh], key=lambda x: x[0]))
+                else:
+                    final_row[sh] = ""
+            
             for h in headers:
-                final_row[h] = " ".join(
-                    t[1] for t in sorted(row_data[h], key=lambda x: x[0])
-                )
+                if h not in standard_headers:
+                    final_row[h] = " ".join(t[1] for t in sorted(row_data[h], key=lambda x: x[0]))
             
             if any(v.strip() for v in final_row.values()):
                 extracted.append(final_row)

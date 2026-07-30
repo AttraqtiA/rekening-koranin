@@ -1,0 +1,388 @@
+Starting stress test with 116 files...
+[1/116] Processing REK KORAN CV GPM JAN 24.pdf... [2026/07/30 07:08:51] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.75s) - 1 pages, 2 rows
+[2/116] Processing mandiri20.png... [2026/07/30 07:08:54] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (4.21s) - 1 pages, 5 rows
+[3/116] Processing REK KORAN CV GPM MAR 24.pdf... [2026/07/30 07:08:59] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.60s) - 1 pages, 3 rows
+[4/116] Processing mandiri20.jpg... [2026/07/30 07:09:01] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (4.02s) - 1 pages, 5 rows
+[5/116] Processing mandiri6.png... [2026/07/30 07:09:05] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.72s) - 1 pages, 15 rows
+[6/116] Processing REK KORAN GPM MAR 2023.pdf... [2026/07/30 07:09:14] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.08s) - 1 pages, 12 rows
+[7/116] Processing mandiri6.jpg... [2026/07/30 07:09:18] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.90s) - 1 pages, 14 rows
+[8/116] Processing mandiri7.jpg... [2026/07/30 07:09:26] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR BALANCE (IDR)
+SUCCESS (7.41s) - 1 pages, 14 rows
+[9/116] Processing mandiri7.png... [2026/07/30 07:09:34] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.21s) - 1 pages, 14 rows
+[10/116] Processing REK KORAN GPM DES 2024.pdf... [2026/07/30 07:09:42] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.42s) - 1 pages, 4 rows
+[11/116] Processing mandiri5.png... [2026/07/30 07:09:45] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.50s) - 1 pages, 12 rows
+[12/116] Processing 6. REK KORAN GPM JUNI 2025.pdf... [2026/07/30 07:09:54] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.86s) - 1 pages, 3 rows
+[13/116] Processing mandiri4.png... [2026/07/30 07:09:57] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.09s) - 1 pages, 14 rows
+[14/116] Processing REK KORAN GPM APR 2023.pdf... [2026/07/30 07:10:06] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (7.08s) - 1 pages, 25 rows
+[15/116] Processing REK KORAN GPM DES 2023.pdf... [2026/07/30 07:10:13] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.05s) - 1 pages, 4 rows
+[16/116] Processing mandiri1.png... [2026/07/30 07:10:16] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (6.64s) - 1 pages, 10 rows
+[17/116] Processing REK KORAN GPM DES 2022.pdf... [2026/07/30 07:10:24] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.61s) - 1 pages, 17 rows
+[18/116] Processing REK KORAN GPM SEPT 2022.pdf... [2026/07/30 07:10:29] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.08s) - 1 pages, 6 rows
+[19/116] Processing mandiri19.png... [2026/07/30 07:10:32] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.62s) - 1 pages, 12 rows
+[20/116] Processing REK KORAN GPM JUNI 2023.pdf... [2026/07/30 07:10:41] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.09s) - 1 pages, 11 rows
+[21/116] Processing mandiri3.png... [2026/07/30 07:10:45] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.45s) - 1 pages, 13 rows
+[22/116] Processing REK KORAN GPM SEPT 24.pdf... [2026/07/30 07:10:54] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.11s) - 1 pages, 4 rows
+[23/116] Processing mandiri2.png... [2026/07/30 07:10:58] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.31s) - 1 pages, 14 rows
+[24/116] Processing 2. REK KORAN GPM FEB 2025.pdf... [2026/07/30 07:11:07] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.02s) - 1 pages, 3 rows
+[25/116] Processing mandiri18.png... [2026/07/30 07:11:10] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.00s) - 1 pages, 14 rows
+[26/116] Processing REK KORAN GPM SEPT 2023.pdf... [2026/07/30 07:11:19] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.91s) - 1 pages, 3 rows
+[27/116] Processing REK KORAN GPM MEI 2023.pdf... [2026/07/30 07:11:23] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (7.39s) - 1 pages, 28 rows
+[28/116] Processing 5. REK KORAN GPM MEI 2025.pdf... [2026/07/30 07:11:30] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.28s) - 1 pages, 7 rows
+[29/116] Processing 4. REK KORAN GPM APR 2025.pdf... [2026/07/30 07:11:34] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.73s) - 1 pages, 2 rows
+[30/116] Processing REK KORAN GPM OKT 2023.pdf... [2026/07/30 07:11:38] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.94s) - 1 pages, 3 rows
+[31/116] Processing REK KORAN GPM OKT 2022.pdf... [2026/07/30 07:11:42] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.91s) - 1 pages, 13 rows
+[32/116] Processing ESTATEMENT_08985888961_202408.pdf... [2026/07/30 07:11:47] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.19s) - 1 pages, 4 rows
+[33/116] Processing REK KORAN GPM OKT 2024.pdf... [2026/07/30 07:11:51] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.07s) - 1 pages, 3 rows
+[34/116] Processing ESTATEMENT_08985888961_202405.pdf... [2026/07/30 07:11:55] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.16s) - 1 pages, 4 rows
+[35/116] Processing REK KORAN GPM FEB 2023.pdf... [2026/07/30 07:12:00] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (8.50s) - 1 pages, 35 rows
+[36/116] Processing ESTATEMENT_08985888961_202407.pdf... [2026/07/30 07:12:08] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.41s) - 1 pages, 5 rows
+[37/116] Processing 1. REK KORAN GPM JAN 2025.pdf... [2026/07/30 07:12:12] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.92s) - 1 pages, 9 rows
+[38/116] Processing REK KORAN CV GPM FEB 24.pdf... [2026/07/30 07:12:17] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.53s) - 1 pages, 2 rows
+[39/116] Processing REK KORAN CV GPM APR 24.pdf... [2026/07/30 07:12:21] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.24s) - 1 pages, 4 rows
+[40/116] Processing REK KORAN GPM JULI 2023.pdf... [2026/07/30 07:12:25] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.63s) - 1 pages, 2 rows
+[41/116] Processing mandiri15.png... [2026/07/30 07:12:28] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.75s) - 1 pages, 14 rows
+[42/116] Processing REK KORAN GPM NOV 2024.pdf... [2026/07/30 07:12:36] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.11s) - 1 pages, 4 rows
+[43/116] Processing mandiri14.png... [2026/07/30 07:12:40] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.52s) - 1 pages, 12 rows
+[44/116] Processing mandiri16.png... [2026/07/30 07:12:47] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.56s) - 1 pages, 12 rows
+[45/116] Processing mandiri17.png... [2026/07/30 07:12:55] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.22s) - 1 pages, 12 rows
+[46/116] Processing mandiri13.png... [2026/07/30 07:13:02] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.66s) - 1 pages, 14 rows
+[47/116] Processing REK KORAN GPM JUNI 2024 (1).pdf... [2026/07/30 07:13:10] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.29s) - 1 pages, 4 rows
+[48/116] Processing mandiri9.png... [2026/07/30 07:13:14] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.34s) - 1 pages, 12 rows
+[49/116] Processing REK KORAN GPM NOV 2023.pdf... [2026/07/30 07:13:22] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.95s) - 1 pages, 3 rows
+[50/116] Processing REK KORAN GPM AGUST 2022.pdf... [2026/07/30 07:13:26] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.36s) - 1 pages, 13 rows
+[51/116] Processing REK KORAN GPM AGUST 2023.pdf... [2026/07/30 07:13:31] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.41s) - 1 pages, 7 rows
+[52/116] Processing REK KORAN GPM NOV 2022.pdf... [2026/07/30 07:13:36] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.30s) - 1 pages, 7 rows
+[53/116] Processing mandiri8.png... [2026/07/30 07:13:39] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.38s) - 1 pages, 14 rows
+[54/116] Processing mandiri12.png... [2026/07/30 07:13:47] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.35s) - 1 pages, 12 rows
+[55/116] Processing mandiri10.png... [2026/07/30 07:13:54] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.71s) - 1 pages, 12 rows
+[56/116] Processing REK KORAN GPM JAN 2023.pdf... [2026/07/30 07:14:03] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.67s) - 1 pages, 10 rows
+[57/116] Processing 3. REK KORAN GPM MAR 2025.pdf... [2026/07/30 07:14:07] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.50s) - 1 pages, 2 rows
+[58/116] Processing mandiri11.png... [2026/07/30 07:14:10] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.78s) - 1 pages, 12 rows
+[59/116] Processing REK KORAN CV GPM JAN 24.pdf... [2026/07/30 07:14:18] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.48s) - 1 pages, 2 rows
+[60/116] Processing mandiri20.png... [2026/07/30 07:14:21] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (4.39s) - 1 pages, 5 rows
+[61/116] Processing REK KORAN CV GPM MAR 24.pdf... [2026/07/30 07:14:26] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.77s) - 1 pages, 3 rows
+[62/116] Processing mandiri20.jpg... [2026/07/30 07:14:29] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (4.19s) - 1 pages, 5 rows
+[63/116] Processing mandiri6.png... [2026/07/30 07:14:33] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.01s) - 1 pages, 15 rows
+[64/116] Processing REK KORAN GPM MAR 2023.pdf... [2026/07/30 07:14:42] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.34s) - 1 pages, 12 rows
+[65/116] Processing mandiri6.jpg... [2026/07/30 07:14:47] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.15s) - 1 pages, 14 rows
+[66/116] Processing mandiri7.jpg... [2026/07/30 07:14:55] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR BALANCE (IDR)
+SUCCESS (7.46s) - 1 pages, 14 rows
+[67/116] Processing mandiri7.png... [2026/07/30 07:15:02] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.47s) - 1 pages, 14 rows
+[68/116] Processing REK KORAN GPM DES 2024.pdf... [2026/07/30 07:15:11] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.19s) - 1 pages, 4 rows
+[69/116] Processing mandiri5.png... [2026/07/30 07:15:14] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.57s) - 1 pages, 12 rows
+[70/116] Processing 6. REK KORAN GPM JUNI 2025.pdf... [2026/07/30 07:15:22] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.86s) - 1 pages, 3 rows
+[71/116] Processing mandiri4.png... [2026/07/30 07:15:26] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.19s) - 1 pages, 14 rows
+[72/116] Processing REK KORAN GPM APR 2023.pdf... [2026/07/30 07:15:35] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (7.02s) - 1 pages, 25 rows
+[73/116] Processing REK KORAN GPM DES 2023.pdf... [2026/07/30 07:15:42] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.04s) - 1 pages, 4 rows
+[74/116] Processing mandiri1.png... [2026/07/30 07:15:45] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (6.71s) - 1 pages, 10 rows
+[75/116] Processing REK KORAN GPM DES 2022.pdf... [2026/07/30 07:15:52] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.61s) - 1 pages, 17 rows
+[76/116] Processing REK KORAN GPM SEPT 2022.pdf... [2026/07/30 07:15:58] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.10s) - 1 pages, 6 rows
+[77/116] Processing mandiri19.png... [2026/07/30 07:16:01] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.67s) - 1 pages, 12 rows
+[78/116] Processing REK KORAN GPM JUNI 2023.pdf... [2026/07/30 07:16:10] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.13s) - 1 pages, 11 rows
+[79/116] Processing mandiri3.png... [2026/07/30 07:16:14] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.24s) - 1 pages, 13 rows
+[80/116] Processing REK KORAN GPM SEPT 24.pdf... [2026/07/30 07:16:23] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.10s) - 1 pages, 4 rows
+[81/116] Processing mandiri2.png... [2026/07/30 07:16:26] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (8.04s) - 1 pages, 14 rows
+[82/116] Processing 2. REK KORAN GPM FEB 2025.pdf... [2026/07/30 07:16:35] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.92s) - 1 pages, 3 rows
+[83/116] Processing mandiri18.png... [2026/07/30 07:16:38] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.97s) - 1 pages, 14 rows
+[84/116] Processing REK KORAN GPM SEPT 2023.pdf... [2026/07/30 07:16:47] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.93s) - 1 pages, 3 rows
+[85/116] Processing REK KORAN GPM MEI 2023.pdf... [2026/07/30 07:16:51] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (7.23s) - 1 pages, 28 rows
+[86/116] Processing 5. REK KORAN GPM MEI 2025.pdf... [2026/07/30 07:16:58] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.09s) - 1 pages, 7 rows
+[87/116] Processing 4. REK KORAN GPM APR 2025.pdf... [2026/07/30 07:17:02] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.57s) - 1 pages, 2 rows
+[88/116] Processing REK KORAN GPM OKT 2023.pdf... [2026/07/30 07:17:06] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.86s) - 1 pages, 3 rows
+[89/116] Processing REK KORAN GPM OKT 2022.pdf... [2026/07/30 07:17:10] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.86s) - 1 pages, 13 rows
+[90/116] Processing ESTATEMENT_08985888961_202408.pdf... [2026/07/30 07:17:15] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.17s) - 1 pages, 4 rows
+[91/116] Processing REK KORAN GPM OKT 2024.pdf... [2026/07/30 07:17:19] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.07s) - 1 pages, 3 rows
+[92/116] Processing ESTATEMENT_08985888961_202405.pdf... [2026/07/30 07:17:23] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.16s) - 1 pages, 4 rows
+[93/116] Processing REK KORAN GPM FEB 2023.pdf... [2026/07/30 07:17:27] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (8.46s) - 1 pages, 35 rows
+[94/116] Processing ESTATEMENT_08985888961_202407.pdf... [2026/07/30 07:17:35] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.32s) - 1 pages, 5 rows
+[95/116] Processing 1. REK KORAN GPM JAN 2025.pdf... [2026/07/30 07:17:40] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.97s) - 1 pages, 9 rows
+[96/116] Processing REK KORAN CV GPM FEB 24.pdf... [2026/07/30 07:17:45] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.59s) - 1 pages, 2 rows
+[97/116] Processing REK KORAN CV GPM APR 24.pdf... [2026/07/30 07:17:48] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.14s) - 1 pages, 4 rows
+[98/116] Processing REK KORAN GPM JULI 2023.pdf... [2026/07/30 07:17:53] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.63s) - 1 pages, 2 rows
+[99/116] Processing mandiri15.png... [2026/07/30 07:17:55] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.72s) - 1 pages, 14 rows
+[100/116] Processing REK KORAN GPM NOV 2024.pdf... [2026/07/30 07:18:04] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.06s) - 1 pages, 4 rows
+[101/116] Processing mandiri14.png... [2026/07/30 07:18:07] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.41s) - 1 pages, 12 rows
+[102/116] Processing mandiri16.png... [2026/07/30 07:18:15] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.63s) - 1 pages, 12 rows
+[103/116] Processing mandiri17.png... [2026/07/30 07:18:22] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.18s) - 1 pages, 12 rows
+[104/116] Processing mandiri13.png... [2026/07/30 07:18:29] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.76s) - 1 pages, 14 rows
+[105/116] Processing REK KORAN GPM JUNI 2024 (1).pdf... [2026/07/30 07:18:38] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.24s) - 1 pages, 4 rows
+[106/116] Processing mandiri9.png... [2026/07/30 07:18:41] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.39s) - 1 pages, 12 rows
+[107/116] Processing REK KORAN GPM NOV 2023.pdf... [2026/07/30 07:18:50] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.84s) - 1 pages, 3 rows
+[108/116] Processing REK KORAN GPM AGUST 2022.pdf... [2026/07/30 07:18:54] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (5.40s) - 1 pages, 13 rows
+[109/116] Processing REK KORAN GPM AGUST 2023.pdf... [2026/07/30 07:18:59] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.41s) - 1 pages, 7 rows
+[110/116] Processing REK KORAN GPM NOV 2022.pdf... [2026/07/30 07:19:03] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.43s) - 1 pages, 7 rows
+[111/116] Processing mandiri8.png... [2026/07/30 07:19:07] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.42s) - 1 pages, 14 rows
+[112/116] Processing mandiri12.png... [2026/07/30 07:19:14] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.30s) - 1 pages, 12 rows
+[113/116] Processing mandiri10.png... [2026/07/30 07:19:22] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.60s) - 1 pages, 12 rows
+[114/116] Processing REK KORAN GPM JAN 2023.pdf... [2026/07/30 07:19:30] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (4.64s) - 1 pages, 10 rows
+[115/116] Processing 3. REK KORAN GPM MAR 2025.pdf... [2026/07/30 07:19:35] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: TANGGAL KETERANGAN CBG MUTASI SALDO
+SUCCESS (3.53s) - 1 pages, 2 rows
+[116/116] Processing mandiri11.png... [2026/07/30 07:19:37] ppocr WARNING: Since the angle classifier is not initialized, it will not be used during the forward process
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SKIPPING HEADER ROW: NO TANGGAL KETERANGAN NOMINAL (IDR) SALDO (IDR) NO DATE REMARKS AMOUNT (IDR) BALANCE (IDR)
+SUCCESS (7.68s) - 1 pages, 12 rows
+
+==================================================
+STRESS TEST RESULTS
+==================================================
+Total Files Processed: 116
+Total Time: 656.89s
+Success: 116 | Failed: 0
+Avg Time (PDF): 4.56s
+Avg Time (PNG): 7.46s
+Avg Time (JPG): 6.52s
+==================================================

@@ -240,12 +240,22 @@ export function StatementWorkspace() {
   }
 
   function onFileChange(event: ChangeEvent<HTMLInputElement>) {
-    if (event.target.files) {
-      setSelectedFiles(Array.from(event.target.files));
+    if (event.target.files && event.target.files.length > 0) {
+      const allFiles = Array.from(event.target.files);
+      const validFiles = allFiles.filter(f => 
+        f.type === "application/pdf" || f.type === "image/jpeg" || f.type === "image/png"
+      );
+      
+      setSelectedFiles(validFiles);
+      if (validFiles.length === 0) {
+        setError("Upload a PDF, JPG, or PNG bank statement.");
+      } else {
+        setError(null);
+      }
     } else {
       setSelectedFiles([]);
+      setError(null);
     }
-    setError(null);
   }
 
   const scrollToWorkspace = useCallback(() => {

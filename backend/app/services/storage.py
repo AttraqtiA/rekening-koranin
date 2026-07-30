@@ -36,10 +36,7 @@ async def store_upload(job_id: str, uploads: list[UploadFile]) -> list[Path]:
     for idx, upload in enumerate(uploads):
         extension = ALLOWED_CONTENT_TYPES.get(upload.content_type or "")
         if extension is None:
-            raise HTTPException(
-                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                detail="Upload a PDF, JPG, or PNG bank statement.",
-            )
+            continue
 
         safe_filename = Path(upload.filename).name if upload.filename else f"statement{extension}"
         if not safe_filename.endswith(extension):
@@ -63,6 +60,12 @@ async def store_upload(job_id: str, uploads: list[UploadFile]) -> list[Path]:
                 target.write(chunk)
         
         paths.append(path)
+
+    if not paths:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Upload a PDF, JPG, or PNG bank statement.",
+        )
 
     return paths
 
