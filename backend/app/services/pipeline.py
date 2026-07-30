@@ -193,202 +193,194 @@ class StatementExtractor:
             
         import numpy as np
         
-        # 1. Parse Structure Detector Boxes
+        # ── 1. Column Detection (from YOLO structure model or OCR fallback) ──
         # User confirmed: 0 = column, 1 = row
         col_boxes = [b for b in boxes if b.cls == 0]
-        row_boxes = [b for b in boxes if b.cls == 1]
         
-        if not row_boxes:
-            # Fallback if structure model failed to find ANY rows
-            return []
-        # Sort columns by confidence descending for proper NMS
+        # NMS on columns (keep YOLO columns if available)
         col_boxes.sort(key=lambda b: b.conf, reverse=True)
-        
-        # Deduplicate column boxes using 1D NMS on the X-axis
-        filtered_col_boxes = []
+        filtered_col_boxes: list[DetectionBox] = []
         for box in col_boxes:
             x1, _, x2, _ = box.xyxy
-            box_width = x2 - x1
+            bw = x2 - x1
             keep = True
-            for f_box in filtered_col_boxes:
-                fx1, _, fx2, _ = f_box.xyxy
-                f_box_width = fx2 - fx1
-                
-                intersection = max(0, min(x2, fx2) - max(x1, fx1))
-                union = box_width + f_box_width - intersection
-                
-                iou = intersection / union if union > 0 else 0
-                contain_current = intersection / box_width if box_width > 0 else 0
-                contain_kept = intersection / f_box_width if f_box_width > 0 else 0
-                
-                # Discard if highly overlapping or one is mostly contained inside the other
-                if iou > 0.3 or contain_current > 0.6 or contain_kept > 0.6:
+            for fb in filtered_col_boxes:
+                fx1, _, fx2, _ = fb.xyxy
+                fw = fx2 - fx1
+                inter = max(0, min(x2, fx2) - max(x1, fx1))
+                union = bw + fw - inter
+                iou = inter / union if union > 0 else 0
+                c_cur = inter / bw if bw > 0 else 0
+                c_kept = inter / fw if fw > 0 else 0
+                if iou > 0.3 or c_cur > 0.6 or c_kept > 0.6:
                     keep = False
                     break
-                    
             if keep:
                 filtered_col_boxes.append(box)
-                
-        col_boxes = filtered_col_boxes
-        col_boxes.sort(key=lambda b: b.xyxy[0])
-
-        # Sort rows by confidence descending for proper NMS
-        row_boxes.sort(key=lambda b: b.conf, reverse=True)
+        col_boxes = sorted(filtered_col_boxes, key=lambda b: b.xyxy[0])
         
-        # Deduplicate row boxes using 1D NMS on the Y-axis
-        filtered_row_boxes = []
-        for box in row_boxes:
-            _, y1, _, y2 = box.xyxy
-            box_height = y2 - y1
-            keep = True
-            for f_box in filtered_row_boxes:
-                _, fy1, _, fy2 = f_box.xyxy
-                f_box_height = fy2 - fy1
-                
-                intersection = max(0, min(y2, fy2) - max(y1, fy1))
-                union = box_height + f_box_height - intersection
-                
-                iou = intersection / union if union > 0 else 0
-                contain_current = intersection / box_height if box_height > 0 else 0
-                contain_kept = intersection / f_box_height if f_box_height > 0 else 0
-                
-                # Discard if highly overlapping or one is mostly contained inside the other
-                if iou > 0.3 or contain_current > 0.6 or contain_kept > 0.6:
-                    keep = False
-                    break
-                    
-            if keep:
-                filtered_row_boxes.append(box)
-                
-        filtered_row_boxes.sort(key=lambda b: b.xyxy[1])
-        row_boxes = filtered_row_boxes
-        
-        # Run PaddleOCR on the entire table image
+        # ── 2. Run PaddleOCR on the entire table image ──
         result = self.ocr.ocr(np.array(table_image), cls=True)
         
-        ocr_boxes = []
+        ocr_items: list[dict] = []
         for line_group in result or []:
             for line in line_group or []:
-                box = line[0]
+                pts = line[0]
                 text = str(line[1][0]).strip()
                 if text:
-                    xs = [p[0] for p in box]
-                    ys = [p[1] for p in box]
-                    ocr_boxes.append({
+                    xs = [p[0] for p in pts]
+                    ys = [p[1] for p in pts]
+                    ocr_items.append({
                         "text": text,
                         "x1": min(xs), "y1": min(ys),
                         "x2": max(xs), "y2": max(ys),
                         "xc": (min(xs) + max(xs)) / 2,
-                        "yc": (min(ys) + max(ys)) / 2
+                        "yc": (min(ys) + max(ys)) / 2,
                     })
 
-        if not ocr_boxes:
+        if not ocr_items:
             return []
-            
-        if not col_boxes:
-            # Fallback: YOLO structure failed to find columns. Build from OCR if BCA.
-            bank_upper = bank.upper() if bank else ""
-            if bank_upper == "BCA":
-                keywords = ["TANGGAL", "KETERANGAN", "CBG", "MUTASI", "SALDO"]
-                found_x = []
-                for kw in keywords:
-                    for obox in ocr_boxes:
-                        if kw in obox["text"].upper():
-                            found_x.append(obox["x1"])
-                            break
-                if len(found_x) >= 3:
-                    found_x.sort()
-                    for i in range(len(found_x)):
-                        cx1 = max(0, found_x[i] - 10)
-                        cx2 = found_x[i+1] - 10 if i + 1 < len(found_x) else table_image.size[0]
-                        col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(cx1, 0, cx2, table_image.size[1])))
-            
-            # If still empty, use one giant column
-            if not col_boxes:
-                col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(0, 0, table_image.size[0], table_image.size[1])))
-                
-        # 2. Assign Standard Table Headers based on Bank Type
-        col_count = len(col_boxes)
-        unique_headers = []
         
+        # ── 3. Column fallback from OCR header keywords ──
         bank_upper = bank.upper() if bank else ""
-        if bank_upper == "MANDIRI" and col_count >= 5:
-            # Only use the first 5 or 6 columns for Mandiri
-            unique_headers = ["No", "Tanggal", "Keterangan", "Nominal", "Saldo"]
-            if col_count >= 6: unique_headers.append("Extra")
-            col_boxes = col_boxes[:len(unique_headers)]
-        elif bank_upper == "BCA" and col_count >= 5:
-            # Only use the first 5 or 6 columns for BCA
-            unique_headers = ["Tanggal", "Keterangan", "Cabang", "Mutasi", "Saldo"]
-            if col_count >= 6: unique_headers.append("Extra")
-            col_boxes = col_boxes[:len(unique_headers)]
-        elif bank_upper == "BRI" and col_count >= 4:
-            unique_headers = ["Tanggal", "Keterangan", "Mutasi", "Saldo"]
-            col_boxes = col_boxes[:len(unique_headers)]
-        else:
-            # Fallback to standard Column 1, Column 2... for consistency across all pages
-            unique_headers = [f"Column {i + 1}" for i in range(len(col_boxes))]
+        
+        if not col_boxes:
+            if bank_upper == "BCA":
+                kw_list = ["TANGGAL", "KETERANGAN", "CBG", "MUTASI", "SALDO"]
+            elif bank_upper == "MANDIRI":
+                kw_list = ["NO", "TANGGAL", "KETERANGAN", "NOMINAL", "SALDO"]
+            else:
+                kw_list = ["TANGGAL", "KETERANGAN", "MUTASI", "SALDO"]
             
-        # 3. Extract Data Rows (skip the header row conditionally)
+            found: list[tuple[float, float, str]] = []
+            for kw in kw_list:
+                for o in ocr_items:
+                    if kw in o["text"].upper():
+                        found.append((o["x1"], o["x2"], kw))
+                        break
+            
+            if len(found) >= 3:
+                found.sort(key=lambda f: f[0])
+                tw = table_image.size[0]
+                th = table_image.size[1]
+                for i in range(len(found)):
+                    kw = found[i][2]
+                    if i == 0:
+                        cx1 = max(0, int(found[i][0]) - 10)
+                    else:
+                        # Start right after previous column ends to avoid gaps
+                        cx1 = int(col_boxes[-1].xyxy[2])
+                    
+                    if i + 1 < len(found):
+                        next_x1 = int(found[i + 1][0])
+                        # Keep TANGGAL and NO columns narrow because data is left-aligned and headers can be centered far away
+                        if kw in ["TANGGAL", "NO"]:
+                            cx2 = min(int(found[i][1]) + 25, next_x1 - 30)
+                        else:
+                            cx2 = next_x1 - 30
+                    else:
+                        cx2 = tw
+                        
+                    col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(cx1, 0, cx2, th)))
+        
+        if not col_boxes:
+            tw, th = table_image.size
+            col_boxes.append(DetectionBox(cls=0, conf=1.0, xyxy=(0, 0, tw, th)))
+        
+        # ── 4. Assign column headers based on bank type ──
+        col_count = len(col_boxes)
+        
+        if bank_upper == "MANDIRI" and col_count >= 5:
+            headers = ["No", "Tanggal", "Keterangan", "Nominal", "Saldo"]
+            if col_count >= 6:
+                headers.append("Extra")
+            col_boxes = col_boxes[:len(headers)]
+        elif bank_upper == "BCA" and col_count >= 5:
+            headers = ["Tanggal", "Keterangan", "Cabang", "Mutasi", "Saldo"]
+            if col_count >= 6:
+                headers.append("Extra")
+            col_boxes = col_boxes[:len(headers)]
+        elif bank_upper == "BRI" and col_count >= 4:
+            headers = ["Tanggal", "Keterangan", "Mutasi", "Saldo"]
+            col_boxes = col_boxes[:len(headers)]
+        else:
+            headers = [f"Column {i + 1}" for i in range(len(col_boxes))]
+        
+        # ── 5. Option C: Discover rows via OCR Y-coordinate clustering ──
+        # This is far more reliable than YOLO row detection which outputs
+        # overlapping boxes that merge multiple transaction rows.
+        
+        sorted_ocr = sorted(ocr_items, key=lambda o: o["yc"])
+        
+        ROW_GAP = 15  # pixels between distinct rows
+        clusters: list[list[dict]] = [[sorted_ocr[0]]]
+        for o in sorted_ocr[1:]:
+            if o["yc"] - clusters[-1][-1]["yc"] > ROW_GAP:
+                clusters.append([o])
+            else:
+                clusters[-1].append(o)
+        
+        row_boundaries: list[tuple[float, float]] = []
+        for cluster in clusters:
+            ry1 = min(o["y1"] for o in cluster) - 5
+            ry2 = max(o["y2"] for o in cluster) + 5
+            row_boundaries.append((ry1, ry2))
+        
+        # ── 6. Skip header rows ──
+        header_keywords = {"TANGGAL", "DATE", "KETERANGAN", "REMARKS", "MUTASI", "CBG", "CABANG", "NOMINAL", "BALANCE"}
+        
+        data_boundaries: list[tuple[float, float]] = []
+        skipping_headers = True
+        
+        for (ry1, ry2) in row_boundaries:
+            if skipping_headers:
+                row_text = " ".join(
+                    o["text"].upper() for o in ocr_items
+                    if ry1 - 5 <= o["yc"] <= ry2 + 5
+                )
+                if any(kw in row_text for kw in header_keywords):
+                    print(f"SKIPPING HEADER ROW: {row_text}")
+                    continue
+                else:
+                    skipping_headers = False
+            data_boundaries.append((ry1, ry2))
+        
+        # ── 7. Map OCR text into the row×column grid ──
         extracted: list[dict[str, str]] = []
         
-        data_rows = row_boxes
-        
-        # Skip all consecutive header rows at the top (sometimes YOLO splits the header into multiple rows)
-        while data_rows:
-            row_y1, row_y2 = data_rows[0].xyxy[1], data_rows[0].xyxy[3]
-            row_text = ""
-            for obox in ocr_boxes:
-                if row_y1 - 10 <= obox["yc"] <= row_y2 + 10:
-                    row_text += obox["text"].upper() + " "
-                    
-            header_keywords = ["TANGGAL", "DATE", "KETERANGAN", "REMARKS", "MUTASI", "CBG"]
-            # To be a header row, it must have at least one strong header keyword
-            # Just 'SALDO' is not enough because 'SALDO AWAL' is a valid row
-            is_header = False
-            for kw in header_keywords:
-                if kw in row_text:
-                    is_header = True
-                    break
-                    
-            if is_header:
-                print(f"SKIPPING HEADER ROW: {row_text}")
-                data_rows = data_rows[1:]
-            else:
-                break
-        
-        for row in data_rows:
-            _, row_y1, _, row_y2 = row.xyxy
+        for (ry1, ry2) in data_boundaries:
+            row_data: dict[str, list[tuple[float, str]]] = {h: [] for h in headers}
             
-            row_data = {col_name: [] for col_name in unique_headers}
-            
-            for obox in ocr_boxes:
-                # Check if OCR box center-Y falls within this row's bounds
-                # Add a small tolerance in case the text spills slightly out of the box
-                if row_y1 - 5 <= obox["yc"] <= row_y2 + 5:
-                    
-                    # Assign to column
+            for o in ocr_items:
+                if ry1 - 5 <= o["yc"] <= ry2 + 5:
                     assigned = False
-                    for col_idx, col in enumerate(col_boxes):
-                        col_x1, _, col_x2, _ = col.xyxy
-                        if col_x1 <= obox["xc"] <= col_x2:
-                            row_data[unique_headers[col_idx]].append((obox["x1"], obox["text"]))
+                    for ci, col in enumerate(col_boxes):
+                        cx1, _, cx2, _ = col.xyxy
+                        if cx1 <= o["xc"] <= cx2:
+                            row_data[headers[ci]].append((o["x1"], o["text"]))
                             assigned = True
                             break
-                            
-                    # Fallback for text that overflows column bounds
+                    
                     if not assigned:
-                        closest_col_idx = min(range(len(col_boxes)), key=lambda i: min(abs(obox["xc"] - col_boxes[i].xyxy[0]), abs(obox["xc"] - col_boxes[i].xyxy[2])))
-                        row_data[unique_headers[closest_col_idx]].append((obox["x1"], obox["text"]))
+                        # Assign to nearest column
+                        best_ci = min(
+                            range(len(col_boxes)),
+                            key=lambda i: min(
+                                abs(o["xc"] - col_boxes[i].xyxy[0]),
+                                abs(o["xc"] - col_boxes[i].xyxy[2]),
+                            ),
+                        )
+                        row_data[headers[best_ci]].append((o["x1"], o["text"]))
             
             final_row = {}
-            for col_name in unique_headers:
-                # Sort horizontally within the cell, then join
-                final_row[col_name] = " ".join([t[1] for t in sorted(row_data[col_name], key=lambda x: x[0])])
-                
-            if any(final_row.values()):
+            for h in headers:
+                final_row[h] = " ".join(
+                    t[1] for t in sorted(row_data[h], key=lambda x: x[0])
+                )
+            
+            if any(v.strip() for v in final_row.values()):
                 extracted.append(final_row)
-                
+        
         return extracted
 
     @staticmethod
